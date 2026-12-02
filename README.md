@@ -17,7 +17,7 @@
 
 ### 👋 Who I Am & What I'm Learning
 
-I am a **3rd-year undergraduate student and independent AI researcher** building from first principles across **Classical Machine Learning**, **Deep Learning**, **Transformer / LLM Systems**, and **Computational Oncology**.
+> **Current Phase:** *I am a 3rd-year undergraduate student who has studied the theoretical foundations of machine learning, deep architectures, and molecular biology. I am focused on strengthening my mastery through rigorous **project-based learning**, first-principles paper reproductions, and real clinical validation. Below is my complete stack — what I have built, what I am actively building, and my structured roadmap ahead.*
 
 Instead of treating AI as a black-box wrapper, I learn by **deriving algorithms from scratch, testing falsifiable hypotheses, auditing failure modes, and verifying mathematical invariants** — from analytical gradients and PyTorch tensor mechanics up to clinical cancer genomics.
 
@@ -31,12 +31,12 @@ Instead of treating AI as a black-box wrapper, I learn by **deriving algorithms 
 
 ### 📊 1. Classical Machine Learning & Statistical Modeling
 
-| Category | Algorithms & Methods | Applied In |
+| Category | Algorithms & Methods | Applied In / Tracks |
 |---|---|---|
-| **Regularized Linear Models** | Lasso ($L_1$), Ridge ($L_2$), Elastic Net ($L_1 + L_2$), Feature Penalty Weighting (`penalty.factor`) | [`platinum-response-transfer-learning`](https://github.com/elham715/platinum-response-transfer-learning) |
-| **Tree & Ensemble Learning** | Random Forests, Feature Importance & Stability Selection, Out-of-Fold Stacking | Pathway-level HGSOC survival (`p = 0.00033`) |
-| **Survival & Clinical Statistics** | Kaplan-Meier Log-Rank, Univariate/Multivariable Cox PH, IPCW Time-Dependent ROC AUC | TCGA-OV ($N=419$), External `GSE26712` ($N=185$) |
-| **Unsupervised & Graph Methods** | Cross-Domain Co-Expression Conservation, PCA, t-SNE, Floyd-Warshall All-Pairs Shortest Path (SPD) | Conservation filter ($r \ge 0.55$), Metabolic graphs |
+| **Linear & Regularized Models** | Linear/Logistic Regression, Lasso ($L_1$), Ridge ($L_2$), Elastic Net ($L_1 + L_2$), SVM, Conservation Penalty Weighting (`penalty.factor`) | [`platinum-response-transfer-learning`](https://github.com/elham715/platinum-response-transfer-learning) |
+| **Tree-Based & Boosted Ensembles** | Decision Trees, Random Forests, Extra Trees, Gradient Boosting (`XGBoost`, `LightGBM`, `CatBoost`), Feature Importance, Stability Selection & OOF Stacking | Pathway-level HGSOC survival (`p = 0.00033`), Tabular Bio-ML |
+| **Unsupervised Learning & Clustering** | Cross-Domain Co-Expression Conservation, PCA, UMAP, t-SNE, K-Means, Hierarchical / Agglomerative Clustering, DBSCAN, Floyd-Warshall Graph SPD | Conservation filter ($r \ge 0.55$), Single-Cell `GSE146026`, Metabolic Graphs |
+| **Survival & Clinical Statistics** | Kaplan-Meier Log-Rank, Univariate & Multivariable Cox PH, IPCW Time-Dependent ROC AUC | TCGA-OV ($N=419$), External `GSE26712` ($N=185$) |
 | **Validation & Statistical Rigor** | Leak-Free Nested & 20-Repeat 5-Fold CV, Fisher's Exact Test, Kruskal-Wallis, Mann-Whitney U, Cohen's $d$, McNemar's Test | Zero-leakage benchmarks & external cohort audits |
 
 ---
@@ -49,10 +49,6 @@ Instead of treating AI as a black-box wrapper, I learn by **deriving algorithms 
 | **Convolutional & Signal CNNs** | ResNets, 2D Log-Mel Spectrogram ConvNet (COPD acoustic classification), ShallowConvNet (64-ch EEG motor imagery, Schirrmeister et al.), Grad-CAM Explainability | `biomedical-cnn-lab` *(upcoming)* |
 | **Domain Adaptation & Adversarial ML** | Domain-Adversarial Neural Networks (DANN) with Gradient Reversal Layer (GRL), Label-Shift Failure Analysis & Multi-Seed Ensembling | [`platinum-response-transfer-learning`](https://github.com/elham715/platinum-response-transfer-learning) |
 | **Graph & Multimodal Deep Learning** | Graphormer Geodesic Spatial-Bias Attention, Bi-Modal Cross-Attention, 1D Enformer Downsampling Stem | [`biopath-reaction-transformer`](https://github.com/elham715/biopath-reaction-transformer) • [`cross-attention-drug-synergy`](https://github.com/elham715/cross-attention-drug-synergy) |
-
-* **Seminal Paper Reproductions ([`first-principles-ai-lab`](https://github.com/elham715/first-principles-ai-lab)):**
-  * **Done 🟢:** `00_coding_foundations/` (Python OOP, NumPy, Pandas, PyTorch, TensorFlow) & `01_sequence_foundations/` (Elman 1990, LSTM 1997, Seq2Seq 2014, Bahdanau 2014).
-  * **Implemented in `llm-engineering-lab` 🟢 / Formal Derivations Planned 🔵:** `02_transformer_core/` (Vaswani 2017, GPT-2, RMSNorm, SwiGLU, RoPE, GQA), `03_residual_stream/` (He 2015/2016, Pre-LN vs Post-LN), `04_peft_lora/` (Hu 2021, AdaLoRA), `05_alignment_dpo/` (Rafailov 2023, Chinchilla), `06_inference_systems/` (FlashAttention Dao 2022, Speculative Decoding, FlexGen).
 
 ---
 
@@ -114,7 +110,31 @@ Instead of treating AI as a black-box wrapper, I learn by **deriving algorithms 
 
 ---
 
-### 🗺️ 5. Full-Stack Research Roadmap (Done → Active → Planned)
+### 🔬 5. Seminal Research Paper Reproductions (26 Papers Across 6 Milestone Groups)
+*Primary Repository: [**`first-principles-ai-lab`**](https://github.com/elham715/first-principles-ai-lab) • Unified PyTorch Engines in [**`llm-engineering-lab`**](https://github.com/elham715/llm-engineering-lab) & [**`BioPath-SLM`**](https://github.com/elham715/BioPath-SLM)*
+
+* **Group 01 — Sequence Foundations (5 Papers)** — *In Active Progress* 🟡
+  * **Elman (1990)** *"Finding Structure in Time"*: Pure NumPy SRN, manual BPTT, analytical gradcheck ($\le 6.93 \times 10^{-11}$), and vanishing gradient proof — *Completed & Verified* 🟢
+  * **Hochreiter & Schmidhuber (1997)** *"Long Short-Term Memory"*: Constant Error Carousel (CEC) & additive gating — *Completed* 🟢
+  * **Bengio et al. (2003)**, **Sutskever et al. (2014)** *Seq2Seq*, **Bahdanau et al. (2014)** *Additive Attention* — *In Progress* 🟡
+* **Group 02 — Modern Transformer Core (6 Papers Unified in One Engine)** — *Completed & Verified* 🟢
+  * **Vaswani et al. (2017)** *Attention* + **Radford et al. (2019)** *GPT-2* + **Zhang & Sennrich (2019)** *RMSNorm* + **Shazeer (2020)** *SwiGLU* + **Su et al. (2021)** *RoPE 2D Rotations* + **Ainslie et al. (2023)** *GQA* — *Implemented & Verified in `llm-engineering-lab`* 🟢
+* **Group 03 — Residual Highway & Gradient Stability (4 Papers)** — *Planned Roadmap* ⚪
+  * **He et al. (2015, 2016)** *ResNet & Identity Mappings* + **Veit et al. (2016)** *Shallow Ensemble Proof ($2^L$ paths)* + **Xiong et al. (2020)** *Pre-LN vs Post-LN Stability* + **Wang et al. (2022)** *DeepNet 1,000-Layer Scaling*.
+* **Group 04 — Parameter-Efficient Fine-Tuning & Adapters (4 Papers)** — *3/4 Implemented* 🟢🟡
+  * **Hu et al. (2021)** *LoRA ($\Delta W = BA$)* — *Verified in `llm-engineering-lab`* 🟢
+  * **Zhang et al. (2023)** *Zero-Init Grafting* & **Li et al. (2024)** *MixLoRA* — *Implemented in `BioPath-SLM`* 🟢
+  * **Pfeiffer et al. (2021)** *AdapterFusion* — *Planned* ⚪
+* **Group 05 — Alignment, Scaling & Reasoning (4 Papers)** — *In Progress* 🟡
+  * **Rafailov et al. (2023)** *Direct Preference Optimization (DPO)* — *Verified in `llm-engineering-lab` & `BioPath-SLM`* 🟢
+  * **Wei et al. (2022)** *CoT* + **Hoffmann et al. (2022)** *Chinchilla* + **Zhou et al. (2023)** *LIMA* — *Planned* ⚪
+* **Group 06 — High-Throughput Inference Systems (3 Papers)** — *In Progress* 🟡
+  * **Leviathan et al. (2022)** *Speculative Decoding* + Static KV-Cache — *Verified in `llm-engineering-lab`* 🟢
+  * **Dao et al. (2022)** *FlashAttention* + **Sheng et al. (2023)** *FlexGen* — *Planned* ⚪
+
+---
+
+### 🗺️ 6. Full-Stack Research Roadmap (Done → Active → Planned)
 
 | Status | Repository / Track | Scope & Milestone |
 |:---:|---|---|
@@ -127,7 +147,7 @@ Instead of treating AI as a black-box wrapper, I learn by **deriving algorithms 
 
 ---
 
-### 🛠️ 6. Tools, Frameworks & Engineering Stack
+### 🛠️ 7. Tools, Frameworks & Engineering Stack
 
 <div align="center">
 
