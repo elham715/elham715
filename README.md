@@ -31,13 +31,13 @@ Instead of treating AI as a black-box wrapper, I learn by **deriving algorithms 
 
 ### 📊 1. Classical Machine Learning & Statistical Modeling
 
-| Category | Algorithms & Methods | Applied In / Tracks |
+| Category | Skills, Algorithms & Knowledge | Applied In & Upcoming Projects |
 |---|---|---|
-| **Linear & Regularized Models** | Linear/Logistic Regression, Lasso ($L_1$), Ridge ($L_2$), Elastic Net ($L_1 + L_2$), SVM, Conservation Penalty Weighting (`penalty.factor`) | [`platinum-response-transfer-learning`](https://github.com/elham715/platinum-response-transfer-learning) |
-| **Tree-Based & Boosted Ensembles** | Decision Trees, Random Forests, Extra Trees, Gradient Boosting (`XGBoost`, `LightGBM`, `CatBoost`), Feature Importance, Stability Selection & OOF Stacking | Pathway-level HGSOC survival (`p = 0.00033`), Tabular Bio-ML |
-| **Unsupervised Learning & Clustering** | Cross-Domain Co-Expression Conservation, PCA, UMAP, t-SNE, K-Means, Hierarchical / Agglomerative Clustering, DBSCAN, Floyd-Warshall Graph SPD | Conservation filter ($r \ge 0.55$), Single-Cell `GSE146026`, Metabolic Graphs |
-| **Survival & Clinical Statistics** | Kaplan-Meier Log-Rank, Univariate & Multivariable Cox PH, IPCW Time-Dependent ROC AUC | TCGA-OV ($N=419$), External `GSE26712` ($N=185$) |
-| **Validation & Statistical Rigor** | Leak-Free Nested & 20-Repeat 5-Fold CV, Fisher's Exact Test, Kruskal-Wallis, Mann-Whitney U, Cohen's $d$, McNemar's Test | Zero-leakage benchmarks & external cohort audits |
+| **Linear & Regularized Models** | Linear/Logistic Regression, Lasso ($L_1$), Ridge ($L_2$), Elastic Net ($L_1 + L_2$), SVM, Conservation Penalty Weighting (`penalty.factor`) | Applied in [`platinum-response-transfer-learning`](https://github.com/elham715/platinum-response-transfer-learning) *(dedicated classical ML benchmark repo will be uploaded)* |
+| **Tree-Based & Boosted Ensembles** | Decision Trees, Random Forests, Extra Trees, Gradient Boosting (`XGBoost`, `LightGBM`, `CatBoost`), Feature Importance, Stability Selection & OOF Stacking | Applied in HGSOC pathway survival (`p = 0.00033`) *(focused application GitHub project will be uploaded)* |
+| **Unsupervised Learning & Clustering** | Cross-Domain Co-Expression Conservation, PCA, UMAP, t-SNE, K-Means, Hierarchical / Agglomerative Clustering, DBSCAN, Floyd-Warshall Graph SPD | Applied in [`platinum-response-transfer-learning`](https://github.com/elham715/platinum-response-transfer-learning) & [`biopath-reaction-transformer`](https://github.com/elham715/biopath-reaction-transformer) *(focused unsupervised GitHub project will be uploaded)* |
+| **Survival & Clinical Statistics** | Kaplan-Meier Log-Rank, Univariate & Multivariable Cox PH, IPCW Time-Dependent ROC AUC | Applied in [`platinum-response-transfer-learning`](https://github.com/elham715/platinum-response-transfer-learning) (TCGA-OV $N=419$, External `GSE26712` $N=185$) |
+| **Validation & Statistical Rigor** | Leak-Free Nested & 20-Repeat 5-Fold CV, Fisher's Exact Test, Kruskal-Wallis, Mann-Whitney U, Cohen's $d$, McNemar's Test | Applied in [`platinum-response-transfer-learning`](https://github.com/elham715/platinum-response-transfer-learning) & [`BioPath-SLM`](https://github.com/elham715/BioPath-SLM) |
 
 ---
 
