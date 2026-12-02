@@ -25,7 +25,7 @@ Instead of treating AI as a black-box wrapper, I learn by **deriving algorithms 
 - **Foundation Model & LLM Internals:** Modern Transformer blocks (RoPE, GQA, RMSNorm, SwiGLU), PEFT (`LoRA` / `QLoRA` / `Soft MixLoRA`), KV-cache inference physics, and alignment (`DPO`, `GRPO`).
 - **Translational Cancer ML & Statistics:** Zero-leakage cross-domain transfer, survival modeling (Cox PH, Kaplan-Meier, nested CV), multi-omics, and single-cell transcriptomics.
 - **Mechanistically Constrained Bio-AI:** Embedding biological priors (co-expression conservation, metabolic topology, anatomical attention masks, stoichiometry verifiers) directly into neural architectures.
-- **Core Math & Systems:** Linear algebra, probability/statistics, convex & non-convex optimization, and clean PyTorch engineering (**86 verified unit tests** across all repositories).
+- **Core Math & Systems:** Linear algebra, probability/statistics, convex & non-convex optimization, and clean PyTorch engineering (**101 verified unit tests** across all repositories).
 
 ---
 
@@ -110,27 +110,24 @@ Instead of treating AI as a black-box wrapper, I learn by **deriving algorithms 
 
 ---
 
-### 🔬 5. Seminal Research Paper Reproductions (26 Papers Across 6 Milestone Groups)
-*Primary Repository: [**`first-principles-ai-lab`**](https://github.com/elham715/first-principles-ai-lab) • Unified PyTorch Engines in [**`llm-engineering-lab`**](https://github.com/elham715/llm-engineering-lab) & [**`BioPath-SLM`**](https://github.com/elham715/BioPath-SLM)*
+### 🔬 5. Seminal Research Paper Reproductions (Across 6 Milestone Groups)
+*Primary Repository: [**`first-principles-ai-lab`**](https://github.com/elham715/first-principles-ai-lab) (`15/15` tests passing across `00`–`06`) • Unified PyTorch Engines in [**`llm-engineering-lab`**](https://github.com/elham715/llm-engineering-lab) & [**`BioPath-SLM`**](https://github.com/elham715/BioPath-SLM)*
 
-* **Group 01 — Sequence Foundations (5 Papers)** — *In Active Progress* 🟡
-  * **Elman (1990)** *"Finding Structure in Time"*: Pure NumPy SRN, manual BPTT, analytical gradcheck ($\le 6.93 \times 10^{-11}$), and vanishing gradient proof — *Completed & Verified* 🟢
-  * **Hochreiter & Schmidhuber (1997)** *"Long Short-Term Memory"*: Constant Error Carousel (CEC) & additive gating — *Completed* 🟢
-  * **Bengio et al. (2003)**, **Sutskever et al. (2014)** *Seq2Seq*, **Bahdanau et al. (2014)** *Additive Attention* — *In Progress* 🟡
-* **Group 02 — Modern Transformer Core (6 Papers Unified in One Engine)** — *Completed & Verified* 🟢
-  * **Vaswani et al. (2017)** *Attention* + **Radford et al. (2019)** *GPT-2* + **Zhang & Sennrich (2019)** *RMSNorm* + **Shazeer (2020)** *SwiGLU* + **Su et al. (2021)** *RoPE 2D Rotations* + **Ainslie et al. (2023)** *GQA* — *Implemented & Verified in `llm-engineering-lab`* 🟢
-* **Group 03 — Residual Highway & Gradient Stability (4 Papers)** — *Planned Roadmap* ⚪
-  * **He et al. (2015, 2016)** *ResNet & Identity Mappings* + **Veit et al. (2016)** *Shallow Ensemble Proof ($2^L$ paths)* + **Xiong et al. (2020)** *Pre-LN vs Post-LN Stability* + **Wang et al. (2022)** *DeepNet 1,000-Layer Scaling*.
-* **Group 04 — Parameter-Efficient Fine-Tuning & Adapters (4 Papers)** — *3/4 Implemented* 🟢🟡
-  * **Hu et al. (2021)** *LoRA ($\Delta W = BA$)* — *Verified in `llm-engineering-lab`* 🟢
-  * **Zhang et al. (2023)** *Zero-Init Grafting* & **Li et al. (2024)** *MixLoRA* — *Implemented in `BioPath-SLM`* 🟢
+* **Group 01 — Sequence Foundations** — *Completed & Verified* 🟢 (`first-principles-ai-lab/01_sequence_foundations`)
+  * **Elman (1990)** *"Finding Structure in Time"* (Pure NumPy SRN, manual BPTT, gradcheck $\le 6.93 \times 10^{-11}$) + **Hochreiter & Schmidhuber (1997)** *LSTM* + **Sutskever et al. (2014)** *Seq2Seq* + **Bahdanau et al. (2014)** *Additive Attention* — *Completed & Verified* 🟢
+* **Group 02 — Modern Transformer Core (6 Papers Unified)** — *Completed & Verified* 🟢 (`02_transformer_core` & `llm-engineering-lab`)
+  * **Vaswani et al. (2017)** *Attention* + **Radford et al. (2019)** *GPT-2* + **Zhang & Sennrich (2019)** *RMSNorm* (`float64` gradcheck) + **Shazeer (2020)** *SwiGLU* + **Su et al. (2021)** *RoPE 2D Rotations* + **Ainslie et al. (2023)** *GQA* — *Completed & Verified* 🟢
+* **Group 03 — Residual Highway & Gradient Stability (4 Papers)** — *Completed & Verified* 🟢 (`03_residual_stream`)
+  * **He et al. (2015, 2016)** *ResNet & Identity Mappings* + **Veit et al. (2016)** *Shallow Ensemble Lesion Proof* + **Xiong et al. (2020)** *Pre-LN vs Post-LN Gradient Analysis* + **Wang et al. (2022)** *DeepNet ($\alpha = (2N)^{1/4}$)* — *Completed & Verified* 🟢
+* **Group 04 — Parameter-Efficient Fine-Tuning & Adapters** — *3/4 Verified* 🟢 (`04_peft_lora`, `llm-engineering-lab`, `BioPath-SLM`)
+  * **Hu et al. (2021)** *LoRA ($\Delta W = BA$, step-0 identity & lossless merge)* + **Zhang et al. (2023)** *Zero-Init Gated Attention Adapter* + **Li et al. (2024)** *Soft MixLoRA* — *Completed & Verified* 🟢
   * **Pfeiffer et al. (2021)** *AdapterFusion* — *Planned* ⚪
-* **Group 05 — Alignment, Scaling & Reasoning (4 Papers)** — *In Progress* 🟡
-  * **Rafailov et al. (2023)** *Direct Preference Optimization (DPO)* — *Verified in `llm-engineering-lab` & `BioPath-SLM`* 🟢
+* **Group 05 — Alignment, Scaling & Reasoning** — *Core Alignment Verified* 🟢 (`05_alignment_dpo`, `llm-engineering-lab`, `BioPath-SLM`)
+  * **Rafailov et al. (2023)** *Direct Preference Optimization (DPO)* (exact $\ln 2$ step-0 loss, prompt masking, `100%` toy alignment) — *Completed & Verified* 🟢
   * **Wei et al. (2022)** *CoT* + **Hoffmann et al. (2022)** *Chinchilla* + **Zhou et al. (2023)** *LIMA* — *Planned* ⚪
-* **Group 06 — High-Throughput Inference Systems (3 Papers)** — *In Progress* 🟡
-  * **Leviathan et al. (2022)** *Speculative Decoding* + Static KV-Cache — *Verified in `llm-engineering-lab`* 🟢
-  * **Dao et al. (2022)** *FlashAttention* + **Sheng et al. (2023)** *FlexGen* — *Planned* ⚪
+* **Group 06 — High-Throughput Inference Systems** — *2/3 Verified* 🟢 (`06_inference_systems` & `llm-engineering-lab`)
+  * **Dao et al. (2022)** *Tiled Online-Softmax FlashAttention* (exact SDPA match, `max_err = 9.54e-07`) + **Paged Block KV-Cache** + **Leviathan et al. (2022)** *Speculative Decoding* (`100%` identical-draft acceptance) — *Completed & Verified* 🟢
+  * **Sheng et al. (2023)** *FlexGen* — *Planned* ⚪
 
 ---
 
@@ -140,10 +137,10 @@ Instead of treating AI as a black-box wrapper, I learn by **deriving algorithms 
 |:---:|---|---|
 | **🟢 Done** | [`platinum-response-transfer-learning`](https://github.com/elham715/platinum-response-transfer-learning) | 50-gene HGSOC platinum-response transfer learning — 5-way validated (TCGA, `GSE26712`, Carboplatin, Single-Cell, `8/8` tests). |
 | **🟢 Done** | [`llm-engineering-lab`](https://github.com/elham715/llm-engineering-lab) | 7 modern LLM engines from scratch in pure PyTorch (`GPT-2`, `BPE`, `RoPE/GQA/SwiGLU`, `LoRA/NF4`, `DPO`, `Speculative Decoding`, `21/21` tests). |
+| **🟢 Done** | [`first-principles-ai-lab`](https://github.com/elham715/first-principles-ai-lab) | All 7 foundational modules (`00`–`06`) complete: Sequence models, Transformer Core, Residual Dynamics, LoRA/MixLoRA, DPO, Paged KV & FlashAttention/Speculative Decoding (`15/15` tests). |
 | **🟢 Done** | [`oncogenic-attention-disruption`](https://github.com/elham715/oncogenic-attention-disruption) • [`cross-attention-drug-synergy`](https://github.com/elham715/cross-attention-drug-synergy) • [`promoter-variant-transformer`](https://github.com/elham715/promoter-variant-transformer) • [`biopath-reaction-transformer`](https://github.com/elham715/biopath-reaction-transformer) | 4 verified Bio-ML & Genomic Transformer labs (`40/40` combined unit tests passing on CPU). |
 | **🟡 Active** | [`BioPath-SLM`](https://github.com/elham715/BioPath-SLM) | v1 complete (`17/17` module tests, SFT/DPO/GRPO on Colab L4); **Part E (`v2`) in progress** (live KV-cache 4D mask decode, 3-seed ablations, McNemar's test). |
-| **🟡 Active** | [`first-principles-ai-lab`](https://github.com/elham715/first-principles-ai-lab) | `00_coding_foundations` & `01_sequence_foundations` done; expanding `03_residual_stream`, `04_peft_lora`, `05_alignment_dpo`, and `06_inference_systems` (FlashAttention / FlexGen). |
-| **🔵 Planned** | **CUDA / Triton Kernels & Mechanistic Bio-Foundation Models** | Custom FlashAttention / fused kernels, scaling mechanistically constrained Bio-SLMs, and bridging pathway-topology encoders with multi-omics clinical drug response. |
+| **🔵 Planned** | **CUDA / Triton Kernels & Classical ML Benchmark Labs** | Custom GPU FlashAttention kernels, dedicated Classical ML / Unsupervised benchmark repos, and bridging pathway-topology encoders with multi-omics clinical drug response. |
 
 ---
 
@@ -158,7 +155,7 @@ Instead of treating AI as a black-box wrapper, I learn by **deriving algorithms 
 | **Classical ML & Statistics** | `scikit-learn`, `lifelines`, `scipy.stats`, `statsmodels`, R (`glmnet`, `survival`, `survminer`, `timeROC`, `randomForest`) |
 | **Bioinformatics & Genomics** | `BioPython`, NCBI GEO / TCGA / CCLE / GDSC2 / CTRPv2, MSigDB (Reactome / KEGG / Hallmark), 10x Single-Cell RNA-seq, PDB 3D Structures |
 | **Data, Visualization & Web** | `NumPy`, `pandas`, `matplotlib`, `seaborn`, `Starlette`, `WebSockets` |
-| **Engineering & Testing** | `pytest` (86 verified unit tests), Analytical `gradcheck`, `Git` / GitHub, Linux / macOS CLI, Jupyter |
+| **Engineering & Testing** | `pytest` (101 verified unit tests), Analytical `gradcheck`, `Git` / GitHub, Linux / macOS CLI, Jupyter |
 
 </div>
 
