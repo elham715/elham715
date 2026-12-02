@@ -17,23 +17,41 @@
 
 ### 🧬 About Me & Research Focus
 
-I operate at the convergence of **First-Principles LLM Systems Engineering** and **Computational Oncology / Protein Language Models**.
+I operate at the convergence of **First-Principles LLM Systems Engineering** and **Computational Oncology / Translational Pharmacogenomics**.
 
-My work focuses on eliminating "black-box wrapper dependencies": building, deriving, and mathematically verifying modern deep architectures directly from **tensor calculus and silicon hardware physics** up to **mechanistic post-training alignment**, and grounding attention mechanics in **clinical drug resistance, non-coding cancer genomics, and metabolic reaction networks**.
+My work focuses on eliminating "black-box wrapper dependencies": building, deriving, and mathematically verifying modern deep architectures directly from **tensor calculus and silicon hardware physics** up to **mechanistic post-training alignment**, and grounding biological ML in **zero-leakage clinical drug resistance, protein attention mechanics, non-coding cancer genomics, and multi-organ metabolic networks**.
 
 - ⚡ **LLM Silicon Systems Engineering**: Building the complete modern Transformer backbone from scratch in pure PyTorch ([`llm-engineering-lab`](https://github.com/elham715/llm-engineering-lab)) — from RoPE 2D complex rotation planes, scale-invariant RMSNorm, and GQA stride broadcasting to LoRA associative matrix memory, DPO closed-form Bradley-Terry loss, and Leviathan speculative decoding.
-- 🔬 **Protein Language Models & Structural Oncology**: Pioneering mechanistic attention disruption in oncogenic kinases ([`oncogenic-attention-disruption`](https://github.com/elham715/oncogenic-attention-disruption)) — proving that Meta's ESM-2 self-attention maps autonomously quantify covalent drug resistance (EGFR C797S / Osimertinib) and align with experimental crystal structures (PDB `2J6M`, $r_s = 0.4464$) without 3D training labels.
-- 🧬 **Multimodal Chemistry, Promoters & Metabolic Graphs**: 
-  - Cross-attending small-molecule inhibitor SMILES with 128 hallmark cancer genes ([`cross-attention-drug-synergy`](https://github.com/elham715/cross-attention-drug-synergy)).
-  - Modeling 512 bp non-coding regulation and In Silico Saturation Mutagenesis at *TERT* promoter hotspots $C228T$/$C250T$ ([`promoter-variant-transformer`](https://github.com/elham715/promoter-variant-transformer)).
-  - Predicting oncogenic *IDH1* $R132H$ oncometabolite shunts via Floyd-Warshall shortest-path distance (SPD) Graphormer attention ([`biopath-reaction-transformer`](https://github.com/elham715/biopath-reaction-transformer)).
-- 📐 **Rigorous Engineering Standard**: Zero external black-box frameworks for core algorithms, verified mathematical invariants (analytical gradchecks $\le 10^{-10}$, step-0 LoRA identity, RMSNorm scale invariance), and **61 verified unit tests** across all repositories.
+- 🩺 **Translational Cancer Pharmacogenomics**: Solving preclinical-to-clinical gene transfer failure in High-Grade Serous Ovarian Carcinoma ([`platinum-response-transfer-learning`](https://github.com/elham715/platinum-response-transfer-learning)) — isolating a leak-free **50-gene conserved platinum-response signature** validated across TCGA-OV bulk survival, independent external hospital cohorts (`GSE26712`, $p = 0.00623$, Multivariable Cox $p = 0.0093$), CTRPv2 Carboplatin ($p = 2.38 \times 10^{-11}$), and 9,609 single-cell HGSOC malignant epithelial cells (`GSE146026`, Cohen's $d = +0.841$).
+- 🧠 **Mechanistically Constrained Bio-SLMs**: Grafting custom topological encoders ($S^1$ Fourier harmonics + 2D `TreeDAGGPS`), 4D anatomical attention masks, Soft MixLoRA pathway routers, and a deterministic 4-law stoichiometry verifier onto frozen `Llama-3.2-3B` ([`BioPath-SLM`](https://github.com/elham715/BioPath-SLM)).
+- 🔬 **Protein Language Models, Chemistry & Genomic Transformers**:
+  - Quantifying covalent drug resistance (EGFR C797S / Osimertinib) via Meta ESM-2 attention disruption aligned with PDB `2J6M` ($r_s = 0.4464$) ([`oncogenic-attention-disruption`](https://github.com/elham715/oncogenic-attention-disruption)).
+  - Cross-attending small-molecule SMILES with 128 hallmark cancer genes ([`cross-attention-drug-synergy`](https://github.com/elham715/cross-attention-drug-synergy)).
+  - Modeling 512 bp non-coding regulation and ISM at *TERT* promoter hotspots $C228T$/$C250T$ ([`promoter-variant-transformer`](https://github.com/elham715/promoter-variant-transformer)).
+  - Predicting oncogenic *IDH1* $R132H$ oncometabolite shunts via Floyd-Warshall SPD Graphormer attention ([`biopath-reaction-transformer`](https://github.com/elham715/biopath-reaction-transformer)).
+- 📐 **Rigorous Engineering Standard**: Zero external black-box frameworks for core algorithms, verified mathematical invariants (analytical gradchecks $\le 10^{-10}$, zero-leakage validation protocols, step-0 LoRA identity), and **86+ verified unit tests** across all repositories.
 
 ---
 
 ### 🏆 Featured Research & Engineering Laboratories
 
-#### 1. ⚡ LLM Engineering Lab (Silicon Physics to Post-Training Alignment)
+#### 1. 🩺 Translational Oncology & Mechanistic Bio-AI Flagships
+
+##### A. 🧬 [Cross-Domain Co-Expression Conservation for Ovarian Platinum Response](https://github.com/elham715/platinum-response-transfer-learning)
+*Repository: [**`platinum-response-transfer-learning`**](https://github.com/elham715/platinum-response-transfer-learning)* • [![Tests](https://img.shields.io/badge/Tests-8%2F8%20Passing-brightgreen.svg)](https://github.com/elham715/platinum-response-transfer-learning) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+* **Zero-Leakage Unsupervised Conservation ($r \ge 0.55$):** Filtered 1,002 multi-database DDR genes (Reactome + KEGG + Hallmark) strictly blind to clinical survival via canonical ovarian cancer-gene enrichment ($\text{OR} = 3.02, p = 7.89 \times 10^{-5}$), purging **92% of stromal confounders**.
+* **5-Way Independent Validation (Zero Retraining):** Frozen 50-gene CCLE Cisplatin Lasso weights stratify **TCGA-OV** ($N = 419$, PFI $p = 0.037$, OS $p = 0.034$), replicate strongly on independent hospital cohort **`GSE26712`** ($N = 185$, Affymetrix; Log-Rank **$p = 0.00623$**, Continuous Cox $p = 0.0087$, **Multivariable Cox adjusted for surgical debulking $\text{HR} = 0.628, p = 0.0093$**), transfer zero-shot to **CTRPv2 Carboplatin** ($N = 458$, $r = 0.3055, p = 2.38 \times 10^{-11}$), and localize specifically to **Malignant Epithelial Cells** in **`GSE146026`** single-cell RNA-seq (9,609 cells, $p = 4.68 \times 10^{-198}$, **Cohen's $d = +0.841$**).
+* **Honest Negative Ablations:** Demonstrates why convex 51-parameter Lasso beats 4,600-parameter PyTorch DANN ($p = 0.410$–$0.422$, biological label-shift over-alignment), confirms RNA dominance over RPPA proteomics ($N = 293$), and transparently documents the two-color Cy3/Cy5 array platform boundary (`GSE32062`, $p = 0.631$).
+
+##### B. 🧠 [BioPath-SLM: Mechanistically Constrained Multi-Organ Metabolic Reasoning Engine](https://github.com/elham715/BioPath-SLM)
+*Repository: [**`BioPath-SLM`**](https://github.com/elham715/BioPath-SLM)* • [![Tests](https://img.shields.io/badge/Module%20Tests-17%2F17%20Passing-brightgreen.svg)](https://github.com/elham715/BioPath-SLM)
+
+* Grafts a **Topological Bio-Encoder** ($S^1$ Fourier harmonics + 2D `TreeDAGGPS`), **4D Anatomical Attention Mask** (`M_tissue`), **Soft MixLoRA (`Topo-LoRA`)** across all 196 `Llama-3.2-3B` projections (`1.15%` trainable), and a **Deterministic 4-Law Stoichiometry & Thermodynamics Verifier** over a leak-free 3,120-row dataset and 124-test benchmark.
+
+---
+
+#### 2. ⚡ LLM Engineering Lab (Silicon Physics to Post-Training Alignment)
 *Repository: [**`llm-engineering-lab`**](https://github.com/elham715/llm-engineering-lab)* • [![Tests](https://img.shields.io/badge/Tests-21%2F21%20Passing-brightgreen.svg)](https://github.com/elham715/llm-engineering-lab) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 > **A zero-black-box systems repository implementing 7 modern LLM engines from scratch in pure PyTorch:**
@@ -50,7 +68,7 @@ My work focuses on eliminating "black-box wrapper dependencies": building, deriv
 
 ---
 
-#### 2. 🧬 The 4 Bio-ML & Genomic Transformer Laboratories
+#### 3. 🧬 The 4 Bio-ML & Genomic Transformer Laboratories
 
 ```
 ┌─────────────────────────────────┬──────────────────────────────────────────┬───────────┬──────────────┐
@@ -82,7 +100,7 @@ My work focuses on eliminating "black-box wrapper dependencies": building, deriv
 
 ---
 
-#### 3. 🔬 Seminal Paper Reproductions
+#### 4. 🔬 Seminal Paper Reproductions
 *Repository: [**`first-principles-ai-lab`**](https://github.com/elham715/first-principles-ai-lab)*
 
 * **Sequence Foundations (5 Papers)**:
@@ -96,7 +114,7 @@ My work focuses on eliminating "black-box wrapper dependencies": building, deriv
 
 ---
 
-#### 4. 🩺 Biomedical Vision & Signal Intelligence
+#### 5. 🩺 Biomedical Vision & Signal Intelligence
 *Repositories: [**`biomedical-cnn-lab`**](https://github.com/elham715/biomedical-cnn-lab) • [**`biomedical-sequence-lab`**](https://github.com/elham715/biomedical-sequence-lab)*
 
 * **COPD Respiratory Acoustic ConvNet**: Converting stethoscope recordings (ICBHI 2017) into 2D Log-Mel Spectrograms with Grad-CAM explainability to classify COPD vs. Healthy.
@@ -111,12 +129,13 @@ My work focuses on eliminating "black-box wrapper dependencies": building, deriv
 
 | Domain | Systems, Tools & Mathematical Foundations |
 |---|---|
-| **Foundation Models & LLM Systems** | Autoregressive Transformers, Causal Attention, RoPE 2D Rotations, GQA, RMSNorm, SwiGLU Gating, LoRA / QLoRA NF4, Static KV-Cache, Speculative Decoding, DPO Alignment |
+| **Foundation Models & LLM Systems** | Autoregressive Transformers, Causal Attention, RoPE 2D Rotations, GQA, RMSNorm, SwiGLU Gating, LoRA / QLoRA NF4, Soft MixLoRA, Static KV-Cache, Speculative Decoding, DPO / GRPO Alignment |
+| **Translational Oncology & Multi-Omics** | Unsupervised Cross-Domain Co-Expression Conservation, Survival Analysis (Kaplan-Meier, Cox PH, IPCW Time-ROC), Single-Cell RNA-seq (`GSE146026`), External GEO Validation (`GSE26712`), Domain-Adversarial Networks (DANN) |
 | **Protein & Genomic Transformers** | Meta ESM-2, Attention Disruption ($\Delta \mathbf{A}$), PDB $C_\alpha$ Euclidean Coordinates, Contact Precision @ $L/5$, Enformer 1D Conv Stem, In Silico Saturation Mutagenesis (ISM) |
 | **Graph & Chemical Learning** | Graphormer Shortest-Path Distance (SPD) Bias, Floyd-Warshall DP, SMILES Tokenization, Bilinear Multimodal Interaction Pooling |
 | **Deep Learning & Computer Vision** | Elman RNNs, LSTMs, ResNets, 2D Log-Mel Spectrogram CNNs, ShallowConvNet EEG, Grad-CAM Explainability |
-| **Mathematical & Silicon Hygiene** | Analytical Gradients (`gradcheck` $\le 10^{-10}$), BPTT Jacobians, Associative Matrix Contraction, Scale Invariance Invariants, FP32 Numerical Overflow Guards |
-| **Languages, Runtimes & Tooling** | Python, PyTorch, NumPy, SciPy, BioPython, Starlette, WebSockets, Git, Linux, LaTeX |
+| **Mathematical & Silicon Hygiene** | Analytical Gradients (`gradcheck` $\le 10^{-10}$), BPTT Jacobians, Zero-Leakage Nested CV, Associative Matrix Contraction, Scale Invariance Invariants, FP32 Numerical Overflow Guards |
+| **Languages, Runtimes & Tooling** | Python, PyTorch, NumPy, SciPy, scikit-learn, lifelines, R (`glmnet`, `survival`), BioPython, Starlette, WebSockets, Git, Linux, LaTeX |
 
 </div>
 
